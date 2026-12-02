@@ -66,6 +66,21 @@
     if (triggers.length < 2) { $('.lb-prev', box).hidden = true; $('.lb-next', box).hidden = true; }
   }
 
+  /* home: hero slideshow (changes every 1.5 s) */
+  var show = $('.slideshow');
+  if (show) {
+    var slides = $$('.slide', show), dots = $$('.dot', show), cur = 0, timer = null;
+    var go = function (i) {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach(function (s, k) { s.classList.toggle('is-on', k === cur); s.setAttribute('aria-hidden', String(k !== cur)); s.tabIndex = k === cur ? 0 : -1; });
+      dots.forEach(function (d, k) { d.classList.toggle('is-on', k === cur); d.setAttribute('aria-current', String(k === cur)); });
+    };
+    var start = function () { clearInterval(timer); timer = setInterval(function () { if (!document.hidden && !document.body.style.overflow) go(cur + 1); }, 1500); };
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); start(); }); });
+    slides.forEach(function (s) { var im = $('img', s); if (im) im.loading = 'eager'; });
+    go(0); start();
+  }
+
   /* team: expandable bios */
   $$('.member').forEach(function (card) {
     var bio = $('.member-bio', card);
