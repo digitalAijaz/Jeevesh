@@ -52,10 +52,18 @@ sub { font-size: .7em; }
 .nav-bar { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); gap: 16px; }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); }
 .brand:hover { text-decoration: none; }
-.brand-logo { width: 52px; height: 52px; object-fit: contain; }
-.brand-text { display: flex; flex-direction: column; line-height: 1.1; }
-.brand-text strong { font-family: var(--display); font-size: 1.15rem; letter-spacing: -.01em; }
-.brand-text small { font-size: .78rem; color: var(--muted); font-weight: 500; }
+.brand-logo { width: auto; height: 64px; }
+.brand-text { display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 64px; margin-top: -2px; padding: 0; line-height: 1; }
+.brand-text strong { font-family: var(--display); font-size: 2.22rem; letter-spacing: -.02em; line-height: .9; }
+.brand-text small { font-size: 1.2rem; color: var(--muted); font-weight: 500; letter-spacing: .01em; }
+.brand-text strong, .brand-text small { white-space: nowrap; }
+@media (max-width: 480px) {
+  .brand { gap: 10px; }
+  .brand-logo { height: 52px; }
+  .brand-text { height: 52px; margin-top: -1px; }
+  .brand-text strong { font-size: 1.78rem; }
+  .brand-text small { font-size: .97rem; }
+}
 
 .nav-list { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 2px; }
 .nav-list a, .more-btn { display: flex; align-items: center; gap: 4px; padding: 8px 12px; border-radius: 999px; color: var(--text); font-size: .93rem; font-weight: 500; background: none; border: 0; white-space: nowrap; }
@@ -341,6 +349,9 @@ mark { background: #fff1c2; color: inherit; border-radius: 3px; padding: 0 1px; 
 .link-card p { color: var(--muted); }
 
 .about-logo { width: min(240px, 70%); height: auto; margin-bottom: 24px; }
+/* "Join Know Lead" in the logo's own colours */
+.tl-j { color: #e8681e; } .tl-k { color: #100d70; } .tl-l { color: #2f9e2f; }
+.motto { text-align: center; font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.01em; line-height: 1.1; color: var(--ink); margin: 0 0 28px; }
 
 /* ---------- footer ---------- */
 .site-footer { background: var(--ink); color: #d4d8c0; padding: 56px 0 0; font-size: .95rem; }
